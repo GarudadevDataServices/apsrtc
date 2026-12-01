@@ -30,22 +30,26 @@
     .stat b { color: #111; font-size: 15px; }
     #status { margin-top: 10px; font-size: 12px; color: #334155; min-height: 16px; }
     .feedwrap { margin-top: 10px; border-top: 1px solid #eef2f7; padding-top: 8px; }
-    .feedhdr { font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .feedhdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; }
     .feedhdr small { font-weight: 400; color: #94a3b8; }
-    #feed { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow: auto; }
-    #feed li { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 0; border-bottom: 1px solid #f6f8fb; }
-    #feed li.start { animation: flash 1.2s ease-out; }
-    #feed li.stop b { color: #94a3b8; }
-    #feed .t { color: #94a3b8; font-variant-numeric: tabular-nums; }
-    #feed .rt { color: #64748b; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
-    @keyframes flash { from { background: #dbeafe; } to { background: transparent; } }
+    #busFilter { width: 100%; padding: 6px 8px; font-size: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; }
+    #feed { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 340px); min-height: 140px; overflow: auto; }
+    #feed li { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 6px 4px; border-bottom: 1px solid #f1f5f9; cursor: pointer; border-radius: 6px; }
+    #feed li:hover { background: #f8fafc; }
+    #feed li.pinned { background: #eff6ff; }
+    #feed .t { color: #64748b; font-variant-numeric: tabular-nums; font-size: 11px; min-width: 36px; }
+    #feed .rt { color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    #feed .badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 999px; background: #e2e8f0; color: #475569; white-space: nowrap; }
+    #feed li.pinned .badge { background: #16a34a; color: #fff; }
+    #feed li.stale .badge { background: #f59e0b; color: #fff; }
+    #feed li.loading .badge { background: #3b82f6; color: #fff; }
   </style>
 </head>
 <body>
   <div id="map"></div>
   <div class="panel">
     <h1>APSRTC Live Bus Tracker</h1>
-    <p class="sub">Pick a town — see live buses leaving and arriving, both directions.</p>
+    <p class="sub">Pick a town — click any active bus to track its live GPS.</p>
     <div class="search">
       <input id="town" type="text" placeholder="Search a town… (e.g. Repalle)" autocomplete="off" spellcheck="false">
       <ul id="suggest" hidden></ul>
@@ -55,13 +59,14 @@
       <span><i class="dot" style="background:var(--to)"></i><b>Arriving</b> <span id="countTo">0</span></span>
     </div>
     <div class="stat">
-      <span>Scheduled <b id="countSched">0</b></span>
-      <span>Live now <b id="countLive">—</b></span>
+      <span>Trips today <b id="countSched">0</b></span>
+      <span>Tracked <b id="countLive">0</b></span>
       <span>In view <b id="countView">0</b></span>
     </div>
     <div id="status">Loading…</div>
     <div class="feedwrap">
-      <div class="feedhdr">Live activity <small>(starts &amp; stops)</small></div>
+      <div class="feedhdr"><span>Active buses <small id="activeCount"></small></span> <small>click to track</small></div>
+      <input id="busFilter" type="text" placeholder="Filter by service no, route, destination…" autocomplete="off" spellcheck="false" hidden>
       <ul id="feed"></ul>
     </div>
   </div>
