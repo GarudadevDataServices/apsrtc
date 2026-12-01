@@ -7,6 +7,9 @@ window.CONFIG = {
   X_API_KEY: "53693855434468454E714A596D44457A586975414F573833334833596A584D3333735938444A69357131303D",
   // AES-256 key (base64) used to build the encrypted ?q= token.
   Q_KEY_B64: "BizZZ/rESHrW4kwbdQYiFZ4CCJIK3h8IIFsPxkTdouQ=",
+  // RSA-2048 SPKI public key (base64) for /trackingdetails/bydocid hybrid encryption.
+  TRACK_PUB_B64: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArwFsgkrFzudXWPo/fpd83Fbt3jwf0cdmArzWvc0Odhb2IEjKZFnDApH2pdyrWzKKSalu/AufUOeb3VET5VUkY82Lq0V/SvWgOh6DvIsH8fCNG5YHWWm9+LaxnSXNus7lX3NjQTqeJCLAobFl0/hnV1VXRj4uN4FNthoHfwzcUmjuUhrCvfpIcFiWZdLsB+KubnF3YS1+mO1Hw6gBnlAwQOUL1wPSdxH8kP6BPm1Vg83Ybme3xr3NiKN7dtJw8bIVyWyrxXNtzSHK02a0NIsP/6Gt4Kq/CK58xhrBJr1vtbfDZifR80vSJH2eE8C2t9912qBbaE2X6IHo4galZlKSdQIDAQAB",
+  TRACK_CONCURRENCY: 16,
   // Firestore (live GPS pings).
   FS_PROJECT: "apsrtc-uts-prod",
   FS_KEY: "AIzaSyAzYVdWqkGG2pUtk9McWxAEMwodYAjmm40",
